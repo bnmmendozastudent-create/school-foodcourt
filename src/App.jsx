@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@supabase/supabase-js'
 
-// Fixed client with proper bigint handling + better config
+
 const supabase = createClient(
   'https://porkppatrgzazvnwiuym.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvcmtwcGF0cmd6YXp2bndpdXltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4NDcxNzcsImV4cCI6MjA4MDQyMzE3N30.VB8Q3ooAKbwjbaFMY3J0b7rxL058j4kqBED2a74MIk4',
@@ -70,7 +70,7 @@ export default function App() {
         }
       })
 
-    // Real-time listener (INSERT + UPDATE)
+   
     const channel = supabase
       .channel('orders-channel')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
@@ -83,7 +83,7 @@ export default function App() {
         setOrders((prev) =>
           prev.map((o) => (o.id === payload.new.id ? payload.new : o))
         )
-        // Real-time notification when status changes to ready
+       
         if (!isKitchen && 
             payload.new.status === 'ready' && 
             payload.new.phone === myPhone &&
@@ -91,7 +91,7 @@ export default function App() {
           new Audio('https://assets.mixkit.co/sfx/preview/mixkit-classic-short-service-bell-2982.mp3').play()
           if (navigator.vibrate) navigator.vibrate([500, 300, 500])
           
-          // Show custom notification
+         
           setReadyNotification({
             name: payload.new.name,
             total: payload.new.total,
@@ -177,7 +177,7 @@ export default function App() {
     setTimeout(() => setMsg(''), 3000)
   }
 
-  // KITCHEN VIEW - Mobile Friendly
+ 
   if (isKitchen) {
     const pending = orders.filter((o) => o.status === 'pending')
     return (
@@ -228,7 +228,7 @@ export default function App() {
     )
   }
 
-  // STUDENT VIEW - Mobile Friendly
+ 
   const myOrders = orders.filter((o) => o.phone === myPhone)
 
   return (
